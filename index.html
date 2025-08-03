@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trejo's Academy</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header styles */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        /* Main container styles */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        /* Tab navigation */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #2a5298;
+        }
+        
+        .tab-button {
+            background-color: #e9e9e9;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            margin-right: 5px;
+        }
+        
+        .tab-button:hover {
+            background-color: #d4d4d4;
+        }
+        
+        .tab-button.active {
+            background-color: #2a5298;
+            color: white;
+        }
+        
+        /* Tab content */
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Course cards */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .course-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .course-info {
+            padding: 1.5rem;
+        }
+        
+        .course-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #2a5298;
+        }
+        
+        .course-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .course-lessons {
+    border-top: 1px solid #eee;
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+.lessons-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    font-weight: 600;
+    color: #2a5298;
+}
+
+.lessons-toggle {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #2a5298;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.lessons-toggle.expanded {
+    transform: rotate(180deg);
+}
+
+.lessons-list {
+    display: none;
+    list-style: none;
+    margin-top: 0.5rem;
+}
+
+.lessons-list.expanded {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+    }
+}
+
+.lesson-item {
+    padding: 0.75rem;
+    border-left: 3px solid #2a5298;
+    margin-bottom: 0.5rem;
+    background-color: #f8f9fa;
+    border-radius: 0 4px 4px 0;
+    transition: background-color 0.2s ease;
+}
+
+.lesson-item:hover {
+    background-color: #e9ecef;
+}
+
+.lesson-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.25rem;
+}
+
+.lesson-duration {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.lesson-status {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+}
+
+.lesson-status.free {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.lesson-status.premium {
+    background-color: #fff3cd;
+    color: #856404;
+}
+        
+/* Lesson content viewer */
+.lesson-content {
+    display: none;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    animation: slideDown 0.3s ease;
+}
+
+.lesson-content.active {
+    display: block;
+}
+
+.lesson-content h4 {
+    color: #2a5298;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.lesson-content p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.lesson-content ul, .lesson-content ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.lesson-content li {
+    margin-bottom: 0.5rem;
+}
+
+.lesson-content .code-example {
+    background-color: #2d3748;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    margin: 1rem 0;
+    overflow-x: auto;
+}
+
+.lesson-content .highlight {
+    background-color: #fff3cd;
+    padding: 0.75rem;
+    border-left: 4px solid #ffc107;
+    margin: 1rem 0;
+    border-radius: 0 4px 4px 0;
+}
+
+.lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #dee2e6;
+}
+
+.lesson-nav-btn {
+    background-color: #2a5298;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.lesson-nav-btn:hover {
+    background-color: #1e3c72;
+}
+
+.lesson-nav-btn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.lesson-item.clickable {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lesson-item.clickable:hover {
+    background-color: #e3f2fd;
+    border-left-color: #1976d2;
+}
+
+.lesson-item.active {
+    background-color: #e3f2fd;
+    border-left-color: #1976d2;
+}
+        
+        /* Resource styles */
+        .resource-list {
+            list-style: none;
+        }
+        
+        .resource-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .resource-icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 1rem;
+        }
+        
+        /* About section */
+        .about-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        /* Contact form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-button {
+            background-color: #2a5298;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .submit-button:hover {
+            background-color: #1e3c72;
+        }
+        
+        /* Footer styles */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+        
+        .footer-link {
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .footer-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                width: 100%;
+                border-radius: 0;
+                margin-right: 0;
+                margin-bottom: 2px;
+            }
+            
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSI1MCIgZmlsbD0iI2ZmZiIvPjx0ZXh0IHg9IjUwIiB5PSI1MCIgZm9udC1zaXplPSI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9IjAuMzVlbSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzJhNTI5OCI+VDwvdGV4dD48L3N2Zz4=" alt="Trejo's Academy Logo" class="logo">
+            <h1>Trejo's Academy</h1>
+        </div>
+        <p class="tagline">Empowering Minds, Transforming Futures</p>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'home')">Home</button>
+            <button class="tab-button" onclick="openTab(event, 'courses')">Courses</button>
+            <button class="tab-button" onclick="openTab(event, 'resources')">Resources</button>
+            <button class="tab-button" onclick="openTab(event, 'about')">About Us</button>
+            <button class="tab-button" onclick="openTab(event, 'contact')">Contact</button>
+        </div>
+        
+        <!-- Tab Content -->
+        <!-- Home Tab -->
+        <div id="home" class="tab-content active">
+            <h2>Welcome to Trejo's Academy</h2>
+            <p>Your journey to knowledge and success begins here. We offer a wide range of courses designed to help you achieve your goals and unlock your full potential.</p>
+            
+            <div style="margin: 2rem 0; text-align: center;">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Learning Banner" style="max-width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            </div>
+            
+            <h3>Why Choose Trejo's Academy?</h3>
+            <ul style="margin-left: 2rem; margin-bottom: 2rem;">
+                <li>Expert instructors with real-world experience</li>
+                <li>Flexible learning options to fit your schedule</li>
+                <li>Comprehensive curriculum designed for practical application</li>
+                <li>Supportive learning community</li>
+                <li>Career guidance and placement assistance</li>
+            </ul>
+            
+            <div style="background-color: #f0f4fa; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                <h3>Get Started Today</h3>
+                <p>Browse our courses and resources to begin your learning journey. Join thousands of successful students who have transformed their lives through education at Trejo's Academy.</p>
+                <button style="background-color: #2a5298; color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; border-radius: 4px; cursor: pointer; margin-top: 1rem;" onclick="openTab(null, 'courses')">Explore Courses</button>
+            </div>
+        </div>
+        
+        <!-- Courses Tab -->
+        <div id="courses" class="tab-content">
+    <h2>Our Courses</h2>
+    <p>Discover our wide range of courses designed to help you master new skills and advance your career.</p>
+    
+    <div class="course-grid">
+        <!-- Course 1 -->
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Web Development" class="course-image">
+            <div class="course-info">
+                <h3 class="course-title">Web Development Fundamentals</h3>
+                <p class="course-description">Learn the core technologies of web development including HTML, CSS, and JavaScript.</p>
+                <div class="course-meta">
+                    <span>8 weeks</span>
+                    <span>Beginner</span>
+                </div>
+                
+                <div class="course-lessons">
+                    <div class="lessons-header" onclick="toggleLessons('course1-lessons')">
+                        <span>Course Lessons (5)</span>
+                        <button class="lessons-toggle" id="course1-toggle">▼</button>
+                    </div>
+                    <ul class="lessons-list" id="course1-lessons">
+                        <li class="lesson-item clickable" onclick="showLesson('lesson1-1')">
+                            <div class="lesson-title">Introduction to Web Development</div>
+                            <div class="lesson-duration">45 minutes <span class="lesson-status free">Free</span></div>
+                        </li>
+                        <li class="lesson-item clickable" onclick="showLesson('lesson1-2')">
+                            <div class="lesson-title">HTML Basics and Structure</div>
+                            <div class="lesson-duration">60 minutes <span class="lesson-status free">Free</span></div>
+                        </li>
+                        <li class="lesson-item clickable" onclick="showLesson('lesson1-3')">
+                            <div class="lesson-title">CSS Fundamentals</div>
+                            <div class="lesson-duration">75 minutes <span class="lesson-status premium">Premium</span></div>
+                        </li>
+                        <li class="lesson-item clickable" onclick="showLesson('lesson1-4')">
+                            <div class="lesson-title">JavaScript Introduction</div>
+                            <div class="lesson-duration">70 minutes <span class="lesson-status premium">Premium</span></div>
+                        </li>
+                        <li class="lesson-item clickable" onclick="showLesson('lesson1-5')">
+                            <div class="lesson-title">Building Your First Website</div>
+                            <div class="lesson-duration">90 minutes <span class="lesson-status premium">Premium</span></div>
+                        </li>
+                    </ul>
+                    
+                    <!-- Lesson Content Areas -->
+                    <div id="lesson1-1" class="lesson-content">
+                        <h4>Lesson 1: Introduction to Web Development</h4>
+                        <p>Welcome to the exciting world of web development! In this lesson, we'll explore what web development is and why it's such an important skill in today's digital world.</p>
+                        
+                        <h5>What is Web Development?</h5>
+                        <p>Web development is the process of creating websites and web applications. It involves three main technologies:</p>
+                        <ul>
+                            <li><strong>HTML (HyperText Markup Language):</strong> The structure and content of web pages</li>
+                            <li><strong>CSS (Cascading Style Sheets):</strong> The styling and layout of web pages</li>
+                            <li><strong>JavaScript:</strong> The interactive behavior and functionality</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <strong>Key Takeaway:</strong> Think of HTML as the skeleton, CSS as the skin and clothing, and JavaScript as the muscles that make everything move!
+                        </div>
+                        
+                        <h5>Career Opportunities</h5>
+                        <p>Web development offers numerous career paths:</p>
+                        <ul>
+                            <li>Front-end Developer</li>
+                            <li>Back-end Developer</li>
+                            <li>Full-stack Developer</li>
+                            <li>Web Designer</li>
+                            <li>Freelance Web Developer</li>
+                        </ul>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" disabled>Previous</button>
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson1-2')">Next: HTML Basics</button>
+                        </div>
+                    </div>
+                    
+                    <div id="lesson1-2" class="lesson-content">
+                        <h4>Lesson 2: HTML Basics and Structure</h4>
+                        <p>HTML is the foundation of every website. Let's learn how to create the basic structure of a web page.</p>
+                        
+                        <h5>Basic HTML Structure</h5>
+                        <p>Every HTML document follows this basic structure:</p>
+                        
+                        <div class="code-example">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My First Web Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+    &lt;p&gt;This is my first paragraph.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                        </div>
+                        
+                        <h5>Common HTML Elements</h5>
+                        <ul>
+                            <li><strong>&lt;h1&gt; to &lt;h6&gt;:</strong> Headings (largest to smallest)</li>
+                            <li><strong>&lt;p&gt;:</strong> Paragraphs</li>
+                            <li><strong>&lt;a&gt;:</strong> Links</li>
+                            <li><strong>&lt;img&gt;:</strong> Images</li>
+                            <li><strong>&lt;div&gt;:</strong> Generic container</li>
+                            <li><strong>&lt;span&gt;:</strong> Inline container</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <strong>Practice Exercise:</strong> Try creating a simple HTML page with a heading, paragraph, and link using the structure above!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson1-1')">Previous: Introduction</button>
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson1-3')">Next: CSS Fundamentals</button>
+                        </div>
+                    </div>
+                    
+                    <div id="lesson1-3" class="lesson-content">
+                        <h4>Lesson 3: CSS Fundamentals</h4>
+                        <p>CSS (Cascading Style Sheets) is used to style and layout web pages. Let's learn how to make our HTML look beautiful!</p>
+                        
+                        <h5>Adding CSS to HTML</h5>
+                        <p>There are three ways to add CSS to your HTML:</p>
+                        <ol>
+                            <li><strong>Inline CSS:</strong> Using the style attribute</li>
+                            <li><strong>Internal CSS:</strong> Using &lt;style&gt; tags in the head</li>
+                            <li><strong>External CSS:</strong> Linking to a separate .css file</li>
+                        </ol>
+                        
+                        <h5>Basic CSS Syntax</h5>
+                        <div class="code-example">
+/* CSS Selector */
+h1 {
+    color: blue;
+    font-size: 24px;
+    text-align: center;
+}
+
+p {
+    color: #333;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+                        </div>
+                        
+                        <h5>Common CSS Properties</h5>
+                        <ul>
+                            <li><strong>color:</strong> Text color</li>
+                            <li><strong>background-color:</strong> Background color</li>
+                            <li><strong>font-size:</strong> Size of text</li>
+                            <li><strong>margin:</strong> Space outside element</li>
+                            <li><strong>padding:</strong> Space inside element</li>
+                            <li><strong>border:</strong> Border around element</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <strong>Premium Content:</strong> This lesson includes advanced CSS techniques like Flexbox and Grid. Upgrade to access full content!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson1-2')">Previous: HTML Basics</button>
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson1-4')">Next: JavaScript</button>
+                        </div>
+                    </div>
+                    
+                    <div id="lesson1-4" class="lesson-content">
+                        <h4>Lesson 4: JavaScript Introduction</h4>
+                        <p>JavaScript brings interactivity to your websites. Let's learn the basics of programming with JavaScript!</p>
+                        
+                        <h5>What is JavaScript?</h5>
+                        <p>JavaScript is a programming language that runs in web browsers. It allows you to:</p>
+                        <ul>
+                            <li>Respond to user interactions (clicks, form submissions)</li>
+                            <li>Modify HTML content dynamically</li>
+                            <li>Create animations and effects</li>
+                            <li>Communicate with servers</li>
+                        </ul>
+                        
+                        <h5>Basic JavaScript Syntax</h5>
+                        <div class="code-example">
+// Variables
+let message = "Hello, World!";
+const pi = 3.14159;
+
+// Functions
+function greetUser(name) {
+    return "Hello, " + name + "!";
+}
+
+// DOM Manipulation
+document.getElementById("myButton").addEventListener("click", function() {
+    alert("Button clicked!");
+});
+                        </div>
+                        
+                        <h5>JavaScript Fundamentals</h5>
+                        <ul>
+                            <li><strong>Variables:</strong> Store data (let, const, var)</li>
+                            <li><strong>Functions:</strong> Reusable blocks of code</li>
+                            <li><strong>Events:</strong> Respond to user actions</li>
+                            <li><strong>DOM:</strong> Interact with HTML elements</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <strong>Premium Content:</strong> Advanced JavaScript topics including ES6 features, async/await, and modern frameworks. Upgrade for full access!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson1-3')">Previous: CSS Fundamentals</button>
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson1-5')">Next: Build Website</button>
+                        </div>
+                    </div>
+                    
+                    <div id="lesson1-5" class="lesson-content">
+                        <h4>Lesson 5: Building Your First Website</h4>
+                        <p>Now let's put everything together and build a complete website using HTML, CSS, and JavaScript!</p>
+                        
+                        <h5>Project Overview</h5>
+                        <p>We'll create a personal portfolio website that includes:</p>
+                        <ul>
+                            <li>Header with navigation</li>
+                            <li>About section</li>
+                            <li>Skills showcase</li>
+                            <li>Contact form</li>
+                            <li>Interactive elements</li>
+                        </ul>
+                        
+                        <h5>Step-by-Step Process</h5>
+                        <ol>
+                            <li>Plan your website structure</li>
+                            <li>Create the HTML foundation</li>
+                            <li>Style with CSS</li>
+                            <li>Add JavaScript interactivity</li>
+                            <li>Test and refine</li>
+                        </ol>
+                        
+                        <div class="code-example">
+&lt;!-- Sample HTML structure --&gt;
+&lt;header&gt;
+    &lt;nav&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#skills"&gt;Skills&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+                        </div>
+                        
+                        <div class="highlight">
+                            <strong>Premium Project:</strong> Complete step-by-step tutorial with downloadable code, video walkthrough, and personalized feedback. Upgrade to build your portfolio!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson1-4')">Previous: JavaScript</button>
+                            <button class="lesson-nav-btn" disabled>Course Complete!</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Course 2 - Data Science -->
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Data Science" class="course-image">
+            <div class="course-info">
+                <h3 class="course-title">Data Science Essentials</h3>
+                <p class="course-description">Master the fundamentals of data analysis, visualization, and machine learning.</p>
+                <div class="course-meta">
+                    <span>10 weeks</span>
+                    <span>Intermediate</span>
+                </div>
+                
+                <div class="course-lessons">
+                    <div class="lessons-header" onclick="toggleLessons('course2-lessons')">
+                        <span>Course Lessons (3)</span>
+                        <button class="lessons-toggle" id="course2-toggle">▼</button>
+                    </div>
+                    <ul class="lessons-list" id="course2-lessons">
+                        <li class="lesson-item clickable" onclick="showLesson('lesson2-1')">
+                            <div class="lesson-title">Introduction to Data Science</div>
+                            <div class="lesson-duration">40 minutes <span class="lesson-status free">Free</span></div>
+                        </li>
+                        <li class="lesson-item clickable" onclick="showLesson('lesson2-2')">
+                            <div class="lesson-title">Python for Data Science</div>
+                            <div class="lesson-duration">90 minutes <span class="lesson-status premium">Premium</span></div>
+                        </li>
+                        <li class="lesson-item clickable" onclick="showLesson('lesson2-3')">
+                            <div class="lesson-title">Data Analysis with Pandas</div>
+                            <div class="lesson-duration">120 minutes <span class="lesson-status premium">Premium</span></div>
+                        </li>
+                    </ul>
+                    
+                    <!-- Data Science Lesson Content -->
+                    <div id="lesson2-1" class="lesson-content">
+                        <h4>Lesson 1: Introduction to Data Science</h4>
+                        <p>Data Science is an interdisciplinary field that uses scientific methods, processes, algorithms, and systems to extract knowledge and insights from structured and unstructured data.</p>
+                        
+                        <h5>What is Data Science?</h5>
+                        <p>Data Science combines:</p>
+                        <ul>
+                            <li><strong>Statistics:</strong> Mathematical analysis of data</li>
+                            <li><strong>Programming:</strong> Tools to process and analyze data</li>
+                            <li><strong>Domain Expertise:</strong> Understanding the business context</li>
+                            <li><strong>Machine Learning:</strong> Algorithms that learn from data</li>
+                        </ul>
+                        
+                        <h5>The Data Science Process</h5>
+                        <ol>
+                            <li>Define the problem</li>
+                            <li>Collect and gather data</li>
+                            <li>Clean and prepare data</li>
+                            <li>Explore and analyze data</li>
+                            <li>Model and predict</li>
+                            <li>Communicate results</li>
+                        </ol>
+                        
+                        <div class="highlight">
+                            <strong>Real-World Applications:</strong> Netflix recommendations, fraud detection, medical diagnosis, autonomous vehicles, and weather prediction all use data science!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" disabled>Previous</button>
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson2-2')">Next: Python Basics</button>
+                        </div>
+                    </div>
+                    
+                    <div id="lesson2-2" class="lesson-content">
+                        <h4>Lesson 2: Python for Data Science</h4>
+                        <p>Python is the most popular programming language for data science. Let's learn the essential Python skills you need.</p>
+                        
+                        <h5>Why Python for Data Science?</h5>
+                        <ul>
+                            <li>Easy to learn and read</li>
+                            <li>Extensive libraries (NumPy, Pandas, Matplotlib)</li>
+                            <li>Large community support</li>
+                            <li>Versatile for different tasks</li>
+                        </ul>
+                        
+                        <h5>Essential Python Libraries</h5>
+                        <div class="code-example">
+import numpy as np          # Numerical computing
+import pandas as pd         # Data manipulation
+import matplotlib.pyplot as plt  # Data visualization
+import seaborn as sns       # Statistical visualization
+import sklearn              # Machine learning
+                        </div>
+                        
+                        <div class="highlight">
+                            <strong>Premium Content:</strong> Complete Python crash course with hands-on exercises, Jupyter notebook tutorials, and real datasets. Upgrade for full access!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson2-1')">Previous: Introduction</button>
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson2-3')">Next: Pandas</button>
+                        </div>
+                    </div>
+                    
+                    <div id="lesson2-3" class="lesson-content">
+                        <h4>Lesson 3: Data Analysis with Pandas</h4>
+                        <p>Pandas is the most important library for data manipulation and analysis in Python. Let's learn how to work with real data!</p>
+                        
+                        <h5>What is Pandas?</h5>
+                        <p>Pandas provides data structures and tools for:</p>
+                        <ul>
+                            <li>Reading data from various sources (CSV, Excel, databases)</li>
+                            <li>Cleaning and transforming data</li>
+                            <li>Filtering and selecting data</li>
+                            <li>Grouping and aggregating data</li>
+                            <li>Handling missing values</li>
+                        </ul>
+                        
+                        <h5>Basic Pandas Operations</h5>
+                        <div class="code-example">
+# Load data
+df = pd.read_csv('data.csv')
+
+# Explore data
+df.head()           # First 5 rows
+df.info()           # Data types and info
+df.describe()       # Statistical summary
+
+# Filter data
+filtered_df = df[df['age'] > 25]
+
+# Group and aggregate
+grouped = df.groupby('category').mean()
+                        </div>
+                        
+                        <div class="highlight">
+                            <strong>Premium Project:</strong> Analyze a real e-commerce dataset with step-by-step guidance, including data cleaning, visualization, and insights generation!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson2-2')">Previous: Python Basics</button>
+                            <button class="lesson-nav-btn" disabled>More lessons in premium</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Additional courses with similar structure... -->
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Digital Marketing" class="course-image">
+            <div class="course-info">
+                <h3 class="course-title">Digital Marketing Mastery</h3>
+                <p class="course-description">Learn effective strategies for online marketing, SEO, and social media campaigns.</p>
+                <div class="course-meta">
+                    <span>6 weeks</span>
+                    <span>All Levels</span>
+                </div>
+                
+                <div class="course-lessons">
+                    <div class="lessons-header" onclick="toggleLessons('course3-lessons')">
+                        <span>Course Lessons (2)</span>
+                        <button class="lessons-toggle" id="course3-toggle">▼</button>
+                    </div>
+                    <ul class="lessons-list" id="course3-lessons">
+                        <li class="lesson-item clickable" onclick="showLesson('lesson3-1')">
+                            <div class="lesson-title">Digital Marketing Fundamentals</div>
+                            <div class="lesson-duration">50 minutes <span class="lesson-status free">Free</span></div>
+                        </li>
+                        <li class="lesson-item clickable" onclick="showLesson('lesson3-2')">
+                            <div class="lesson-title">SEO and Content Strategy</div>
+                            <div class="lesson-duration">65 minutes <span class="lesson-status premium">Premium</span></div>
+                        </li>
+                    </ul>
+                    
+                    <div id="lesson3-1" class="lesson-content">
+                        <h4>Lesson 1: Digital Marketing Fundamentals</h4>
+                        <p>Digital marketing encompasses all marketing efforts that use electronic devices or the internet. Let's explore the core concepts and strategies.</p>
+                        
+                        <h5>What is Digital Marketing?</h5>
+                        <p>Digital marketing includes:</p>
+                        <ul>
+                            <li><strong>Search Engine Optimization (SEO):</strong> Improving website visibility in search results</li>
+                            <li><strong>Pay-Per-Click (PPC):</strong> Paid advertising on search engines and social media</li>
+                            <li><strong>Social Media Marketing:</strong> Promoting products/services on social platforms</li>
+                            <li><strong>Content Marketing:</strong> Creating valuable content to attract customers</li>
+                            <li><strong>Email Marketing:</strong> Direct communication with customers via email</li>
+                        </ul>
+                        
+                        <h5>The Digital Marketing Funnel</h5>
+                        <ol>
+                            <li><strong>Awareness:</strong> Making people aware of your brand</li>
+                            <li><strong>Interest:</strong> Generating interest in your products</li>
+                            <li><strong>Consideration:</strong> Helping prospects evaluate options</li>
+                            <li><strong>Conversion:</strong> Turning prospects into customers</li>
+                            <li><strong>Retention:</strong> Keeping customers engaged and loyal</li>
+                        </ol>
+                        
+                        <div class="highlight">
+                            <strong>Success Tip:</strong> Always start with understanding your target audience. Who are they? What problems do they have? Where do they spend time online?
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" disabled>Previous</button>
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson3-2')">Next: SEO Strategy</button>
+                        </div>
+                    </div>
+                    
+                    <div id="lesson3-2" class="lesson-content">
+                        <h4>Lesson 2: SEO and Content Strategy</h4>
+                        <p>Search Engine Optimization (SEO) is crucial for getting found online. Learn how to create content that ranks well and attracts your target audience.</p>
+                        
+                        <h5>SEO Fundamentals</h5>
+                        <p>SEO involves optimizing your website to rank higher in search engine results. Key factors include:</p>
+                        <ul>
+                            <li><strong>Keywords:</strong> Terms your audience searches for</li>
+                            <li><strong>On-page SEO:</strong> Optimizing individual pages</li>
+                            <li><strong>Technical SEO:</strong> Website speed, mobile-friendliness</li>
+                            <li><strong>Content Quality:</strong> Valuable, relevant information</li>
+                            <li><strong>Backlinks:</strong> Other websites linking to yours</li>
+                        </ul>
+                        
+                        <h5>Content Strategy Framework</h5>
+                        <ol>
+                            <li>Research your audience and keywords</li>
+                            <li>Create a content calendar</li>
+                            <li>Develop high-quality, valuable content</li>
+                            <li>Optimize for search engines</li>
+                            <li>Promote and distribute content</li>
+                            <li>Measure and analyze performance</li>
+                        </ol>
+                        
+                        <div class="highlight">
+                            <strong>Premium Content:</strong> Advanced SEO techniques, keyword research tools, content optimization checklist, and real case studies. Upgrade for complete access!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson3-1')">Previous: Fundamentals</button>
+                            <button class="lesson-nav-btn" disabled>More lessons in premium</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Graphic Design" class="course-image">
+            <div class="course-info">
+                <h3 class="course-title">Graphic Design Principles</h3>
+                <p class="course-description">Develop your design skills and learn to create compelling visual content.</p>
+                <div class="course-meta">
+                    <span>8 weeks</span>
+                    <span>Beginner</span>
+                </div>
+                
+                <div class="course-lessons">
+                    <div class="lessons-header" onclick="toggleLessons('course4-lessons')">
+                        <span>Course Lessons (2)</span>
+                        <button class="lessons-toggle" id="course4-toggle">▼</button>
+                    </div>
+                    <ul class="lessons-list" id="course4-lessons">
+                        <li class="lesson-item clickable" onclick="showLesson('lesson4-1')">
+                            <div class="lesson-title">Introduction to Graphic Design</div>
+                            <div class="lesson-duration">45 minutes <span class="lesson-status free">Free</span></div>
+                        </li>
+                        <li class="lesson-item clickable" onclick="showLesson('lesson4-2')">
+                            <div class="lesson-title">Design Principles and Color Theory</div>
+                            <div class="lesson-duration">70 minutes <span class="lesson-status premium">Premium</span></div>
+                        </li>
+                    </ul>
+                    
+                    <div id="lesson4-1" class="lesson-content">
+                        <h4>Lesson 1: Introduction to Graphic Design</h4>
+                        <p>Graphic design is the art and science of combining text and graphics to communicate an effective message. Let's explore the fundamentals of visual communication.</p>
+                        
+                        <h5>What is Graphic Design?</h5>
+                        <p>Graphic design involves creating visual content to communicate messages. Designers use:</p>
+                        <ul>
+                            <li><strong>Typography:</strong> The art of arranging text</li>
+                            <li><strong>Color:</strong> To evoke emotions and create hierarchy</li>
+                            <li><strong>Images:</strong> Photos, illustrations, and icons</li>
+                            <li><strong>Layout:</strong> How elements are arranged on a page</li>
+                            <li><strong>Branding:</strong> Creating consistent visual identity</li>
+                        </ul>
+                        
+                        <h5>Types of Graphic Design</h5>
+                        <ul>
+                            <li>Logo and brand identity design</li>
+                            <li>Web and mobile design</li>
+                            <li>Print design (brochures, posters, business cards)</li>
+                            <li>Packaging design</li>
+                            <li>Social media graphics</li>
+                            <li>Advertising and marketing materials</li>
+                        </ul>
+                        
+                        <h5>Essential Design Tools</h5>
+                        <ul>
+                            <li><strong>Adobe Creative Suite:</strong> Photoshop, Illustrator, InDesign</li>
+                            <li><strong>Free Alternatives:</strong> GIMP, Inkscape, Canva</li>
+                            <li><strong>Online Tools:</strong> Figma, Sketch, Adobe XD</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <strong>Design Tip:</strong> Good design is not just about making things look pretty - it's about solving problems and communicating effectively!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" disabled>Previous</button>
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson4-2')">Next: Design Principles</button>
+                        </div>
+                    </div>
+                    
+                    <div id="lesson4-2" class="lesson-content">
+                        <h4>Lesson 2: Design Principles and Color Theory</h4>
+                        <p>Understanding design principles and color theory is essential for creating effective and visually appealing designs.</p>
+                        
+                        <h5>Fundamental Design Principles</h5>
+                        <ul>
+                            <li><strong>Balance:</strong> Visual weight distribution</li>
+                            <li><strong>Contrast:</strong> Differences that create visual interest</li>
+                            <li><strong>Emphasis:</strong> Creating focal points</li>
+                            <li><strong>Movement:</strong> Guiding the viewer's eye</li>
+                            <li><strong>Pattern:</strong> Repetition of elements</li>
+                            <li><strong>Unity:</strong> How elements work together</li>
+                        </ul>
+                        
+                        <h5>Color Theory Basics</h5>
+                        <p>Colors have psychological and emotional impacts:</p>
+                        <ul>
+                            <li><strong>Primary Colors:</strong> Red, Blue, Yellow</li>
+                            <li><strong>Secondary Colors:</strong> Green, Orange, Purple</li>
+                            <li><strong>Color Harmony:</strong> Complementary, analogous, triadic</li>
+                            <li><strong>Color Psychology:</strong> Red = energy, Blue = trust, Green = nature</li>
+                        </ul>
+                        
+                        <div class="highlight">
+                            <strong>Premium Content:</strong> Advanced color theory, typography masterclass, hands-on design projects with feedback, and industry case studies. Upgrade for complete training!
+                        </div>
+                        
+                        <div class="lesson-navigation">
+                            <button class="lesson-nav-btn" onclick="showLesson('lesson4-1')">Previous: Introduction</button>
+                            <button class="lesson-nav-btn" disabled>More lessons in premium</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 3rem;">
+        <h3>Ready to Enroll?</h3>
+        <p>Take the first step towards your future by enrolling in one of our courses today.</p>
+        <button style="background-color: #2a5298; color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; border-radius: 4px; cursor: pointer; margin-top: 1rem;" onclick="openTab(null, 'contact')">Contact Us to Enroll</button>
+    </div>
+</div>
+        
+        <!-- Resources Tab -->
+        <div id="resources" class="tab-content">
+            <h2>Learning Resources</h2>
+            <p>Access our collection of free resources to supplement your learning journey.</p>
+            
+            <ul class="resource-list">
+                <li class="resource-item">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiMyYTUyOTgiIHJ4PSI1Ii8+PHBhdGggZD0iTTEwIDEwSDMwVjMwSDEwWiIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjMiLz48cGF0aCBkPSJNMTUgMTVIMjVWMjVIMTVaIiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="E-Book Icon" class="resource-icon">
+                    <div>
+                        <h3>Beginner's Guide to Programming</h3>
+                        <p>A comprehensive e-book covering the fundamentals of programming for absolute beginners.</p>
+                    </div>
+                </li>
+                <li class="resource-item">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiMyYTUyOTgiIHJ4PSI1Ii8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTAiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTcgMTVMMjUgMjBMMTcgMjVaIiBmaWxsPSIjMmE1Mjk4Ii8+PC9zdmc+" alt="Video Icon" class="resource-icon">
+                    <div>
+                        <h3>Video Tutorials Library</h3>
+                        <p>Access our collection of instructional videos covering various topics in web development, design, and more.</p>
+                    </div>
+                </li>
+                <li class="resource-item">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiMyYTUyOTgiIHJ4PSI1Ii8+PHBhdGggZD0iTTEwIDEwSDMwVjMwSDEwWiIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjMiLz48cGF0aCBkPSJNMTUgMTVIMjVNMTUgMjBIMjVNMTUgMjVIMjUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+" alt="Cheatsheet Icon" class="resource-icon">
+                    <div>
+                        <h3>Programming Cheatsheets</h3>
+                        <p>Quick reference guides for various programming languages and frameworks.</p>
+                    </div>
+                </li>
+                <li class="resource-item">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiMyYTUyOTgiIHJ4PSI1Ii8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTAiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4zIi8+PHBhdGggZD0iTTE1IDE1TDI1IDI1TTI1IDE1TDE1IDI1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==" alt="Practice Icon" class="resource-icon">
+                    <div>
+                        <h3>Practice Exercises</h3>
+                        <p>Hands-on exercises to help you apply and reinforce your learning.</p>
+                    </div>
+                </li>
+                <li class="resource-item">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIGZpbGw9IiMyYTUyOTgiIHJ4PSI1Ii8+PHBhdGggZD0iTTEwIDIwQzEwIDE0LjQ3NzIgMTQuNDc3MiAxMCAyMCAxMEMyNS41MjI4IDEwIDMwIDE0LjQ3NzIgMzAgMjBDMzAgMjUuNTIyOCAyNS41MjI4IDMwIDIwIDMwQzE0LjQ3NzIgMzAgMTAgMjUuNTIyOCAxMCAyMFoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4zIi8+PHRleHQgeD0iMjAiIHk9IjIwIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iMC4zNWVtIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmIj48L3RleHQ+PC9zdmc+" alt="Quiz Icon" class="resource-icon">
+                    <div>
+                        <h3>Interactive Quizzes</h3>
+                        <p>Test your knowledge with our collection of interactive quizzes on various subjects.</p>
+                    </div>
+                </li>
+            </ul>
+            
+            <div style="background-color: #f0f4fa; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                <h3>Join Our Community</h3>
+                <p>Connect with fellow learners and instructors in our online community forum. Share knowledge, ask questions, and collaborate on projects.</p>
+                <a href="https://thetrevasacademy.vercel.app/">
+  <button style="background-color: #2a5298; color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; border-radius: 4px; cursor: pointer; margin-top: 1rem;">
+    Join Community
+  </button>
+</a>
+            </div>
+        </div>
+        
+        <!-- About Tab -->
+        <div id="about" class="tab-content">
+            <h2>About Trejo's Academy</h2>
+            
+            <div class="about-section">
+                <div class="about-image">
+                    <img src="https://image.cdn2.seaart.ai/2023-10-29/21229597284637701/ad2c646d48d447b150716d13f0b61ab09dbcc535_high.webp" alt="About Trejo's Academy">
+                </div>
+                <div class="about-text">
+                    <h3>Our Story</h3>
+                    <p>Founded in 2015, Trejo's Academy was established with a simple mission: to make quality education accessible to everyone. What started as a small tutoring service has grown into a comprehensive online learning platform serving thousands of students worldwide.</p>
+                    
+                    <h3>Our Mission</h3>
+                    <p>At Trejo's Academy, we believe that education is the most powerful tool for personal and professional growth. Our mission is to empower individuals with the knowledge and skills they need to succeed in today's rapidly evolving world.</p>
+                    
+                    <h3>Our Approach</h3>
+                    <p>We combine traditional teaching methods with innovative learning technologies to create an engaging and effective educational experience. Our courses are designed to be practical, relevant, and immediately applicable to real-world situations.</p>
+                    
+                    <h3>Our Team</h3>
+                    <p>Our team consists of experienced educators, industry professionals, and technology experts who are passionate about teaching and committed to helping our students achieve their goals.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <h3>Our Values</h3>
+                <ul style="margin-left: 2rem;">
+                    <li><strong>Excellence:</strong> We strive for excellence in everything we do, from course development to student support.</li>
+                    <li><strong>Accessibility:</strong> We believe that quality education should be accessible to everyone, regardless of their background or circumstances.</li>
+                    <li><strong>Innovation:</strong> We continuously explore new teaching methods and technologies to enhance the learning experience.</li>
+                    <li><strong>Community:</strong> We foster a supportive learning community where students can connect, collaborate, and grow together.</li>
+                    <li><strong>Integrity:</strong> We conduct ourselves with honesty, transparency, and respect in all our interactions.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Contact Tab -->
+        <div id="contact" class="tab-content">
+            <h2>Contact Us</h2>
+            <p>Have questions or need more information? Reach out to us using the form below or through our contact information.</p>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>Contact Information</h3>
+                    <p><strong>Email:</strong> info@trevorgreat010@gmail.com</p>
+                    <p><strong>Phone:</strong>+254 721 513 914</p>
+                    <p><strong>Address:</strong> Kenya , Kiambu , Thika</p>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h3>Office Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                        <p>Saturday: 10:00 AM - 2:00 PM</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>Send Us a Message</h3>
+                    <form action="https://formspree.io/f/xrbqlkal" class="form" data-form>
+                    <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" id="name" name="name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" name="message" class="form-textarea" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <h2>Trejo's Academy</h2>
+        <p>Empowering Minds, Transforming Futures</p>
+        
+        <div class="footer-links">
+            <a href="#" class="footer-link" onclick="openTab(null, 'home')">Home</a>
+            <a href="#" class="footer-link" onclick="openTab(null, 'courses')">Courses</a>
+            <a href="#" class="footer-link" onclick="openTab(null, 'resources')">Resources</a>
+            <a href="#" class="footer-link" onclick="openTab(null, 'about')">About Us</a>
+            <a href="#" class="footer-link" onclick="openTab(null, 'contact')">Contact</a>
+        </div>
+        
+        <p>&copy; 2025 Trejo's Academy. All rights reserved.</p>
+    </footer>
+    
+    <!-- JavaScript for Tab Navigation -->
+    <script>
+        // Function to open tab content
+        function openTab(evt, tabName) {
+            // Declare variables
+            var i, tabContent, tabButtons;
+            
+            // Get all elements with class="tab-content" and hide them
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            
+            // Get all elements with class="tab-button" and remove the class "active"
+            tabButtons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            // Show the current tab, and add an "active" class to the button that opened the tab
+            document.getElementById(tabName).classList.add("active");
+            
+            if (evt) {
+                evt.currentTarget.classList.add("active");
+            } else {
+                // If called from a link, find the corresponding tab button and make it active
+                for (i = 0; i < tabButtons.length; i++) {
+                    if (tabButtons[i].getAttribute("onclick").includes(tabName)) {
+                        tabButtons[i].classList.add("active");
+                    }
+                }
+            }
+            
+            // Scroll to the top of the tab content
+            document.getElementById(tabName).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // Function to toggle lesson visibility
+        function toggleLessons(lessonsId) {
+    const lessonsList = document.getElementById(lessonsId);
+    const toggleButton = document.getElementById(lessonsId.replace('-lessons', '-toggle'));
+    
+    if (lessonsList.classList.contains('expanded')) {
+        lessonsList.classList.remove('expanded');
+        toggleButton.classList.remove('expanded');
+    } else {
+        lessonsList.classList.add('expanded');
+        toggleButton.classList.add('expanded');
+    }
+}
+        
+        // Function to handle form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, you would send this data to a server
+            // For this demo, we'll just show an alert
+            alert(`Thank you, ${name}! Your message has been received. We will contact you at ${email} shortly.`);
+            
+            // Reset the form
+            event.target.reset();
+        }
+
+// Function to show lesson content
+function showLesson(lessonId) {
+    // Hide all lesson content
+    const allLessons = document.querySelectorAll('.lesson-content');
+    allLessons.forEach(lesson => {
+        lesson.classList.remove('active');
+    });
+    
+    // Remove active class from all lesson items
+    const allLessonItems = document.querySelectorAll('.lesson-item');
+    allLessonItems.forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    // Show selected lesson
+    const selectedLesson = document.getElementById(lessonId);
+    if (selectedLesson) {
+        selectedLesson.classList.add('active');
+        
+        // Add active class to clicked lesson item
+        event.target.closest('.lesson-item').classList.add('active');
+        
+        // Scroll to lesson content
+        selectedLesson.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+    </script>
+</body>
+</html>
